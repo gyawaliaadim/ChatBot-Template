@@ -1,0 +1,207 @@
+[
+  {
+    "page": 2,
+    "text": "Introduction to Data Science\nWhat is Data Science? Welcome to this course on Data Science. If you are active on Fb/Insta/X, share your\nData Science journey on these platforms and tag me. I would love to see your\nprogress. I am so happy you decided to learn Data Science with me in my style. Lets step\nback and talk a bit about why do we need data science. What kind of tasks we will\ndo as a data scientist in an organization\nWhat is Data Science? At its core, Data Science is the field of study that uses mathematics, statistics,\nprogramming, and domain knowledge to extract meaningful insights from data.",
+    "chunk_id": 0
+  },
+  {
+    "page": 2,
+    "text": "At its core, Data Science is the field of study that uses mathematics, statistics,\nprogramming, and domain knowledge to extract meaningful insights from data. Well that sounds like a bookish definition which you are free to write in your\nsemester exams but Data Science pretty much blends various techniques from\ndifferent disciplines to analyze large amounts of information and solve real-world\nproblems. Simple Definition:\nLet me give you a very simple non fancy definition of Data Science\nData Science is the process of collecting, cleaning, analyzing, and interpreting\ndata to make informed decisions.",
+    "chunk_id": 0
+  },
+  {
+    "page": 3,
+    "text": "Why is Data Science Important? In today’s world, data is everywhere—from your online shopping habits to the\nsensors in smart devices. Companies use this data to:\nMake better decisions (e.g., which product to launch next). Predict outcomes (e.g., weather forecasts or stock prices). Automate processes (e.g., self-driving cars). Personalize experiences (e.g., Netflix recommendations, YouTube\nrecommendations). Key Steps in Data Science:\nData Collection – Gathering raw data from various sources (websites,\ndatabases, IoT devices, etc.). Data Cleaning – Fixing errors and handling missing values (this takes up 80%\nof a data scientist’s time). Data Analysis – Using statistical methods to find patterns and insights.",
+    "chunk_id": 0
+  },
+  {
+    "page": 3,
+    "text": "Data Cleaning – Fixing errors and handling missing values (this takes up 80%\nof a data scientist’s time). Data Analysis – Using statistical methods to find patterns and insights. Model Building – Applying machine learning to make predictions.\nInterpretation & Communication – Presenting findings in a clear way to help\ndecision-making. Where Do We See Data Science in Action? Healthcare: Predicting disease outbreaks and improving diagnoses. E-commerce: Personalized product recommendations. Finance: Detecting fraudulent transactions by recognizing patterns. Entertainment: Content recommendations on platforms like YouTube and\nNetflix. • \n• \n• \n• \n1. 2. \n3. \n4. \n5. \n• \n• \n• \n•",
+    "chunk_id": 0
+  },
+  {
+    "page": 4,
+    "text": "Why Should You Care About Data Science?\nHigh Demand: There’s a global shortage of skilled data scientists. Great Pay: The average salary of a data scientist in the US is $120,000+ per\nyear; in India, ₹10-30 LPA for experienced professionals. Future-Proof Career: It powers everything from AI to business strategy—this\nfield is only growing. Note: The content you just read will be supplied to you as a downloadable PDF. Since I am writing a summarized version of the video content which will serve as\nrevision notes, I recommend you try to read them along with watching the videos. Thanks and see you in the next lecture!",
+    "chunk_id": 0
+  },
+  {
+    "page": 4,
+    "text": "Since I am writing a summarized version of the video content which will serve as\nrevision notes, I recommend you try to read them along with watching the videos. Thanks and see you in the next lecture! Data Science Lifecycle\nThe Data Science Lifecycle refers to the structured process used to extract insights\nfrom data. It involves several stages, from gathering raw data to delivering\nactionable insights. Here is a breakdown of each step:\n1. Problem Definition\nUnderstanding the problem you want to solve. Identify business objectives and define the question to answer. Later, we will do a very interesting project called “Coders of Delhi” where we\nstart by understanding the business objective.",
+    "chunk_id": 0
+  },
+  {
+    "page": 4,
+    "text": "Later, we will do a very interesting project called “Coders of Delhi” where we\nstart by understanding the business objective. Example: “Can we predict customer churn?” or “What factors drive sales?”. In\n“Coders of Delhi” project, the problem is how to find potential friends of a\ngiven person in a social network\nKey Activities:\nCollaborate with stakeholders. Define success metrics. Set project goals and deliverables. • \n• \n• \n• \n• \n• \n• \n• \n•",
+    "chunk_id": 0
+  },
+  {
+    "page": 5,
+    "text": "2. Data Collection\nGathering relevant data from multiple sources. Sources may include databases, APIs, web scraping, or third-party datasets. Sometimes if this step is taken care of by another team or it’s a data dump\ngiven by another team, we don’t care where it came from. Key Activities in data collection:\nIdentify data sources (structured vs. unstructured). Collect data using SQL, Python, or automated pipelines. Ensure data relevance and completeness. 3. Data Cleaning (Data Preprocessing) Preparing raw data for analysis. This step addresses missing values, duplicates, and inconsistencies. Key Activities: Handle missing or incorrect data. Standardize formats and remove duplicates.",
+    "chunk_id": 0
+  },
+  {
+    "page": 5,
+    "text": "This step addresses missing values, duplicates, and inconsistencies. Key Activities: Handle missing or incorrect data. Standardize formats and remove duplicates. Manage outliers and inconsistencies. Fun Fact: Data scientists spend 80% of their time cleaning data! 4. Data Exploration (EDA – Exploratory Data Analysis) Analyzing data patterns and relationships. Understand data distributions and detect anomalies using visualizations. Key Activities:\nSummarize data using statistics (mean, median, etc.). • \n• \n• \n• \n• \n• \n• \n• \n• \n•",
+    "chunk_id": 0
+  },
+  {
+    "page": 6,
+    "text": "Visualize patterns (using Matplotlib, Seaborn, etc.). Identify correlations and outliers. (correlation is how two variables move in\nrelation to each other and outlier is a data point that stands out as unusually\ndifferent from the rest. Eg. A 190 Kg heavyweight person is an outlier)\n5. Model Building\nCreating and training machine learning models. Use algorithms to predict outcomes or classify data. Key Activities:\nChoose appropriate models (e.g., regression, decision trees, neural networks). Split data into training and testing sets. Train and fine-tune models. Common Tools: Scikit-learn, TensorFlow, PyTorch. 6. Model Evaluation\nMeasuring model performance and accuracy. Evaluate models using metrics to ensure reliability.",
+    "chunk_id": 0
+  },
+  {
+    "page": 6,
+    "text": "Common Tools: Scikit-learn, TensorFlow, PyTorch. 6. Model Evaluation\nMeasuring model performance and accuracy. Evaluate models using metrics to ensure reliability. Key Activities:\nUse performance metrics (e.g., accuracy, RMSE, ROC curve) to answer\nquestions like - “How often is my model correct?”\nPerform cross-validation for robustness. Train using some part of the data and\ntest using some part and average out the accuracy. We will study this in detail\nlater\nCompare multiple models for best outcomes. Key Metrics:\nClassification: Accuracy, Precision, Recall, F1-Score.\n• \n• \n• \n• \n• \n• \n• \n• \n• \n• \n•",
+    "chunk_id": 0
+  },
+  {
+    "page": 7,
+    "text": "Regression: RMSE, R-squared. 7. Deployment\nIntegrating the model into production systems. Deliver actionable results through APIs or dashboards. Key Activities:\nPackage the model for deployment (Usually done using web frameworks like\nFlask, and FastAPI). Automate pipelines for continuous learning (MLOps). Monitor performance post-deployment. 8. Communication & Reporting\nSharing insights with stakeholders. At the end of the day the ML model solves\na problem and proper reporting it to the concerned department is very\nimportant\nKey Activities:\nCreate dashboards\nPresent findings clearly and concisely. Document the process and results. 9. Maintenance & Iteration\nKeeping the model accurate and up-to-date. Key Activities:\nMonitor model performance.",
+    "chunk_id": 0
+  },
+  {
+    "page": 7,
+    "text": "Document the process and results. 9. Maintenance & Iteration\nKeeping the model accurate and up-to-date. Key Activities:\nMonitor model performance. • \n• \n• \n• \n• \n• \n• \n• \n•",
+    "chunk_id": 0
+  },
+  {
+    "page": 8,
+    "text": "Update models with new data. Refine features and parameters. Summary\nThe Data Science Lifecycle is a continuous, iterative process involving:\nProblem Definition\nData Collection\nData Cleaning\nData Exploration\nModel Building\nModel Evaluation\nDeployment\nCommunication & Reporting\nMaintenance & Iteration By following this lifecycle, data scientists transform raw data into meaningful\ninsights that drive better decision-making. Data Science Tools\nI am enjoying teaching so far. When working in data science, the right tools make\nyour work easier, faster, and more efficient. When I started my data science journey\nat IIT Kharagpur, I used to code using Pycharm and regular Python installation.",
+    "chunk_id": 0
+  },
+  {
+    "page": 8,
+    "text": "When I started my data science journey\nat IIT Kharagpur, I used to code using Pycharm and regular Python installation. I\nknew about Jupyter but wasn’t familiar with its capabilities. From writing code to\nvisualizing data, there are many options to choose from. Here is a breakdown of\npopular data science tools and why Anaconda with Jupyter Notebook is an\nexcellent choice for beginners and advanced users. How to run Python programs\nThe easiest way to run Python programs is by installing VS Code and using pip to\ninstall packages but we will use Anaconda and Jupyter notebooks\n• \n• \n1.",
+    "chunk_id": 0
+  },
+  {
+    "page": 8,
+    "text": "How to run Python programs\nThe easiest way to run Python programs is by installing VS Code and using pip to\ninstall packages but we will use Anaconda and Jupyter notebooks\n• \n• \n1. 2. \n3. \n4. 5. 6. \n7. \n8. 9.",
+    "chunk_id": 0
+  },
+  {
+    "page": 9,
+    "text": "1. Jupyter Notebook (with Anaconda Distribution)\nAn open-source web application that allows you to create and share\ndocuments with live code, equations, visualizations, and text. Why Use Anaconda with Jupyter Notebook?\nUser-Friendly: Interactive coding and easy-to-follow outputs, perfect for\nbeginners. All-in-One Package: Anaconda includes essential libraries (NumPy, Pandas,\nMatplotlib + 1,500 other popular packages) pre-installed. Ideal for Data Science: Quick prototyping, data visualization, and exploratory\nanalysis. Environment Management: Easily create isolated environments to manage\npackage dependencies. Common Use Cases:\nData exploration and visualization\nMachine learning experiments\nSharing research and reports\nInstallation: Althought we will do a detailed installation of Anaconda in the later\nsections, you can download and install the Anaconda distribution from \nanaconda.com.",
+    "chunk_id": 0
+  },
+  {
+    "page": 9,
+    "text": "Althought we will do a detailed installation of Anaconda in the later\nsections, you can download and install the Anaconda distribution from \nanaconda.com. It includes Jupyter Notebook by default. Command to Launch Jupyter Notebook:\nDon’t worry, we will do all these things step by step in the next section\n2. Google Colab\nA free, cloud-based Jupyter Notebook environment provided by Google.\n• \n• \n• \n• \n• \n• \n• \njupyter notebook",
+    "chunk_id": 0
+  },
+  {
+    "page": 10,
+    "text": "Why Use Google Colab?\nFree GPU/TPU Access: Great for deep learning without requiring expensive\nhardware. Cloud-Based: No local setup—just log in and start coding. Collaboration: Share notebooks via links for easy collaboration. Common Use Cases:\nMachine learning and deep learning projects\nQuick experiments without local setup\nCollaborative projects\nAccess: Use Google Colab directly in your browser at colab.research.google.com. 3. VS Code (Visual Studio Code) A lightweight and powerful code editor by Microsoft with robust extensions. Why Use VS Code? Customizable: Extensive extensions for Python and data science (e.g., Python\nextension by Microsoft). Integrated Jupyter Support: You can run Jupyter Notebooks directly in VS\nCode.",
+    "chunk_id": 0
+  },
+  {
+    "page": 10,
+    "text": "Customizable: Extensive extensions for Python and data science (e.g., Python\nextension by Microsoft). Integrated Jupyter Support: You can run Jupyter Notebooks directly in VS\nCode. Debugging Tools: Advanced debugging capabilities. Common Use Cases:\nLarge-scale data science projects\nWorking with multiple languages (Python, R, etc.) Integrated development (data pipelines, APIs)\nInstallation: Can be downloaded from code.visualstudio.com but we will install and\nuse Anaconda distribution throughout this Data Science course. • \n• \n• \n• \n• \n• \n• \n• \n• \n• \n• \n•",
+    "chunk_id": 0
+  },
+  {
+    "page": 11,
+    "text": "4. PyCharm\nA powerful, professional IDE for Python development by JetBrains. Why Use PyCharm?\nProfessional Features: Advanced code navigation, refactoring, and debugging. Environment Management: Virtual environment and package management\nbuilt-in.\nScientific Mode: Built-in support for Jupyter notebooks. Common Use Cases:\nLarge, production-level data science projects\nBuilding Python-based machine learning applications\nInstallation: Download from jetbrains.com/pycharm. 5. Cursor AI\nAn AI-powered code editor designed for enhanced productivity with machine\nlearning assistance. Why Use Cursor AI? AI Integration: Code suggestions and completions for faster development. Context-Aware: Understands complex data science workflows. Collaborative: Works well with team-based projects. Common Use Cases:\nAssisted coding for data science\nAccelerating research and prototyping\nTeam collaboration\n• \n• \n• \n• \n• \n• \n• \n• \n• \n• \n•",
+    "chunk_id": 0
+  },
+  {
+    "page": 11,
+    "text": "Common Use Cases:\nAssisted coding for data science\nAccelerating research and prototyping\nTeam collaboration\n• \n• \n• \n• \n• \n• \n• \n• \n• \n• \n•",
+    "chunk_id": 0
+  },
+  {
+    "page": 12,
+    "text": "Access: You can visit cursor.so to download cursor AI but I don’t recommend using\nit just yet. Its important to understand the basics of data science and programming\nbefore you use such AI assistants\nWhich Tool Should You Choose? Tool Best For Key Advantage\nJupyter\nNotebook\nInteractive analysis,\neducation Easy to use and visualize data\nGoogle\nColab\nDeep learning, cloud-\nbased projects Free GPU/TPU and no local setup\nVS Code Large projects,\ndebugging Lightweight with advanced features\nPyCharm Enterprise-level,\ncomplex applicationsProfessional IDE with deep features\nCursor AI AI-assisted coding,\nproductivity AI-enhanced code suggestions\nSpyder Academic research,\nscientific computingMATLAB-like interface\nRecommendation: If you’re starting out or want a hassle-free experience, \nAnaconda with Jupyter Notebook is the best choice.",
+    "chunk_id": 0
+  },
+  {
+    "page": 12,
+    "text": "Tool Best For Key Advantage\nJupyter\nNotebook\nInteractive analysis,\neducation Easy to use and visualize data\nGoogle\nColab\nDeep learning, cloud-\nbased projects Free GPU/TPU and no local setup\nVS Code Large projects,\ndebugging Lightweight with advanced features\nPyCharm Enterprise-level,\ncomplex applicationsProfessional IDE with deep features\nCursor AI AI-assisted coding,\nproductivity AI-enhanced code suggestions\nSpyder Academic research,\nscientific computingMATLAB-like interface\nRecommendation: If you’re starting out or want a hassle-free experience, \nAnaconda with Jupyter Notebook is the best choice. For advanced AI and big data\nprojects, Google Colab is an excellent free alternative. For robust, large-scale\ndevelopment, VS Code or PyCharm provides advanced capabilities.",
+    "chunk_id": 0
+  },
+  {
+    "page": 12,
+    "text": "For advanced AI and big data\nprojects, Google Colab is an excellent free alternative. For robust, large-scale\ndevelopment, VS Code or PyCharm provides advanced capabilities. Since we are\njust starting our learning journey, I will be using Anaconda and Jupyter for the\nmost part of this course\nSummary\nAnaconda + Jupyter Notebook: Best for beginners and interactive analysis. Google Colab: Ideal for cloud-based work and deep learning. 1. \n2.",
+    "chunk_id": 0
+  },
+  {
+    "page": 13,
+    "text": "VS Code: Perfect for integrated, large-scale projects. PyCharm: A professional-grade IDE for Python development. Cursor AI: AI-assisted productivity for fast development. Choosing the right tool depends on your project size, complexity, and hardware\nneeds. For most data science workflows, Anaconda with Jupyter Notebook offers\nthe best balance of simplicity, flexibility, and power. 3. \n4. \n5.",
+    "chunk_id": 0
+  },
+  {
+    "page": 14,
+    "text": "Installing Anaconda\nAnaconda is a popular Python distribution designed for data science and machine\nlearning. It comes pre-installed with essential libraries like NumPy, pandas, and\nscikit-learn, along with tools like Jupyter Notebook. This makes it easy to set up a\nconsistent environment without worrying about dependencies or compatibility\nissues. It’s beginner-friendly and saves time by simplifying package management\nand project setup. How to Install Anaconda\nDownload Anaconda: Go to https://www.anaconda.com/products/\ndistribution. It might ask you for your email but there is also a “Skip\nRegistration” button to directly download anaconda right away without email. Choose Your OS: Select your operating system (Windows, macOS, or Linux).",
+    "chunk_id": 0
+  },
+  {
+    "page": 14,
+    "text": "It might ask you for your email but there is also a “Skip\nRegistration” button to directly download anaconda right away without email. Choose Your OS: Select your operating system (Windows, macOS, or Linux). Download the Installer: Click the appropriate download button (64-bit\nrecommended). Run the Installer\nWindows/macOS: Open the downloaded file and follow the setup\ninstructions. Linux: Dowload the bash file and run it in terminal like this:\nDont forget to replace Anaconda3-* with the correct filename\nVerify Installation: Open terminal or Anaconda Prompt and type:\n1. \n2. \n3. 4. \n1. \n2. \nbash Anaconda3-*.sh\n5. \nconda --version",
+    "chunk_id": 0
+  },
+  {
+    "page": 15,
+    "text": "You’re done! It should output the version of conda you just installed\nAnaconda vs Miniconda\nMiniconda is a lightweight Python distribution with just conda and a few basics,\nideal for custom setups. Anaconda is a full package with Python and popular data\nscience libraries pre-installed, great for getting started quickly. Choose Miniconda\nfor flexibility, and Anaconda for convenience. 1. Miniconda:\nLightweight version of Anaconda. Comes with onlyconda, pip, and a few essential packages. When you run conda list after installing Miniconda, packages like NumPy\nwill not be present unless you install it manually using:\n2. Anaconda:\nFull distribution with hundreds of packages for data science and machine\nlearning.",
+    "chunk_id": 0
+  },
+  {
+    "page": 15,
+    "text": "When you run conda list after installing Miniconda, packages like NumPy\nwill not be present unless you install it manually using:\n2. Anaconda:\nFull distribution with hundreds of packages for data science and machine\nlearning. Includes NumPy and many other popular libraries (like pandas, matplotlib,\netc.). After installing Anaconda, running conda list will show NumPy by default. Summary: Miniconda is minimal and does not come with NumPy, while Anaconda\nis a larger package that includes it.\n• \n• \n• \nconda install numpy\n• \n• \n•",
+    "chunk_id": 0
+  },
+  {
+    "page": 16,
+    "text": "Adding conda to Path (Windows)\nWhen you install Anaconda or Miniconda, the conda command-line tool is\navailable in the terminal or shell where you ran the installation script. However, it\nmay not work in other terminals or shells unless you add it to your environment\nvariables. To add conda to your environment (so it works in any terminal or shell),\nfollow these steps based on your operating system:\nYou can run this command in Anaconda Prompt to initialize conda for Command\nPrompt (cmd) or PowerShell: This modifies your shell’s configuration to recognize conda. Restart your terminal after running the command.",
+    "chunk_id": 0
+  },
+  {
+    "page": 16,
+    "text": "To add conda to your environment (so it works in any terminal or shell),\nfollow these steps based on your operating system:\nYou can run this command in Anaconda Prompt to initialize conda for Command\nPrompt (cmd) or PowerShell: This modifies your shell’s configuration to recognize conda. Restart your terminal after running the command. The process is automatic and you should be able to use conda from any\ndirectory in the terminal. Manually (If Needed): Add these paths to the System Environment Variables: Open:\nWin + R → Type sysdm.cpl to open system properties → Click \nEnvironment Variables. Find and edit the Path variable in System Variables.",
+    "chunk_id": 0
+  },
+  {
+    "page": 16,
+    "text": "Open:\nWin + R → Type sysdm.cpl to open system properties → Click \nEnvironment Variables. Find and edit the Path variable in System Variables. Add these entries:\nDont forget to replace “<YourUsername>” with your actual username\nTo verify:\nconda init\n• \n• \n• \n1. 1. \n2. 3. \nC:\\Users\\<YourUsername>\\Anaconda3\\Scripts\nC:\\Users\\<YourUsername>\\Anaconda3\\bin",
+    "chunk_id": 0
+  },
+  {
+    "page": 17,
+    "text": "Understanding Conda Workflow\nWhat is Conda? Conda is a package manager and environment manager for Python (and other\nlanguages). Think of it like a recipe manager for your projects! The Recipe Analogy:\nImagine you’re making mashed potatoes. The type of potato you use changes the\ntaste – in the same way, package versions change how your code works. For example:\nPython 3.11 is like using a Shimla Aloo. Python 3.8 is like using a Kufri Sindhuri Aloo. Conda lets you control the ingredients (package versions) for each project. 1. Managing Environments with Conda\nBy default, you are in the base environment.",
+    "chunk_id": 0
+  },
+  {
+    "page": 17,
+    "text": "Conda lets you control the ingredients (package versions) for each project. 1. Managing Environments with Conda\nBy default, you are in the base environment. Check Available Environments\nRun the following command to list the available environments\nconda --version\n• \n• \nconda env list",
+    "chunk_id": 0
+  },
+  {
+    "page": 18,
+    "text": "2. Create a New Environment\nUse this command to create a new conda environment\nTip: You can create an environment with a specific Python version: 3️. Activate an Environment\n4. Install Packages (Example: from conda-forge Channel)\n-c flag specifies the channel (a source for packages). conda-forge is a popular community-maintained channel with cutting-edge\npackages. 5. Deactivate the Environment\nSummary\nConda is a package and environment manager for Python. It lets you manage different environments for different projects. You can create, activate, and deactivate environments using conda. Use conda install to add packages to an environment. Conda-forge is a community-maintained channel with many packages.",
+    "chunk_id": 0
+  },
+  {
+    "page": 18,
+    "text": "You can create, activate, and deactivate environments using conda. Use conda install to add packages to an environment. Conda-forge is a community-maintained channel with many packages. conda create -n myenv\nconda create -n myenv python=3.11\nconda activate myenv\nconda install -c conda-forge numpy\n• \n• \nconda deactivate\n• \n• \n• \n• \n•",
+    "chunk_id": 0
+  },
+  {
+    "page": 19,
+    "text": "Tip: Always activate an environment before installing packages. Anaconda Navigator - Quick Tour\nWhat is Anaconda Navigator\nAnaconda Navigator is a graphical user interface (GUI) that comes with the\nAnaconda distribution. It lets you launch tools like Jupyter Notebook, Spyder, and\nmanage environments and packages without using the command line. To open Navigator in:\nWindows: Search for Anaconda Navigator in the Start menu. macOS/Linux: Run anaconda-navigator in the terminal. It’s beginner-friendly and useful for managing your data science workflow visually. Jupyter Notebook vs. JupyterLab\nJupyter is an open-source tool for creating and sharing documents that contain \nlive code, visualizations, equations, and text.",
+    "chunk_id": 0
+  },
+  {
+    "page": 19,
+    "text": "Jupyter Notebook vs. JupyterLab\nJupyter is an open-source tool for creating and sharing documents that contain \nlive code, visualizations, equations, and text. What is Jupyter Notebook?\nA simple, interactive environment to write and run code. Each document (called a notebook) is saved as a .ipynb file. Useful for quick prototyping, data exploration, and teaching. A cell in Jupyter Notebook is a container where you can write and run code,\nmarkdown, or raw text. Start Jupyter Notebook by typing:\n• \n• \n• \n• \n• \n• \n• \nconda install jupyter",
+    "chunk_id": 0
+  },
+  {
+    "page": 20,
+    "text": "followed by:\nWhat is JupyterLab? JupyterLab is the next-generation interface for Jupyter, offering a more advanced\nand flexible workspace. Why We Use JupyterLab: Multi-Panel Interface: Open notebooks, terminals, text editors, and outputs \nside by side. Better Navigation: File browsing and workspace management are easier. Extensions: Customize with themes and advanced plugins. Integrated Tools: Combine notebooks with terminals and markdown in one\nwindow. Start JupyterLab:\nKey Differences: Feature Jupyter Notebook JupyterLab\nInterface Single document viewMulti-tab, multi-panel\nCustomization Limited Extensive via extensions\nPerformance Lightweight Slightly heavier\nUse Case Quick tasks, tutorials Large projects, workflows\njupyter notebook\n• \n• \n• \n• \nconda install jupyterlab\njupyter lab",
+    "chunk_id": 0
+  },
+  {
+    "page": 20,
+    "text": "Feature Jupyter Notebook JupyterLab\nInterface Single document viewMulti-tab, multi-panel\nCustomization Limited Extensive via extensions\nPerformance Lightweight Slightly heavier\nUse Case Quick tasks, tutorials Large projects, workflows\njupyter notebook\n• \n• \n• \n• \nconda install jupyterlab\njupyter lab",
+    "chunk_id": 0
+  }
+]
