@@ -1,6 +1,6 @@
 export async function fetchITEMsFromAPI() {
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/items`,
+    `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/items/`,
     { cache: "no-store" } // always fresh
   );
 
@@ -14,7 +14,7 @@ export async function fetchITEMsFromAPI() {
 export async function uploadITEMsFROMAPI(formdata: FormData) {
 
 
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/items`, {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/items/`, {
     method: "POST",
     body: formdata,
   })
@@ -22,7 +22,7 @@ export async function uploadITEMsFROMAPI(formdata: FormData) {
 }
 
 export const deleteITEMFromAPI = async (item_id: string) => {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/items/${item_id}`, {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/items/${item_id}/`, {
     method: "DELETE",
   });
 
@@ -37,7 +37,7 @@ export const deleteITEMFromAPI = async (item_id: string) => {
 // lib/api.ts
 export const fetchChatMessages = async (item_id: string) => {
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/chat/${item_id}`
+    `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/chat/${item_id}/`
   );
 
   if (!res.ok) {
@@ -50,7 +50,7 @@ export const fetchChatMessages = async (item_id: string) => {
 
 export const sendQuestion = async (item_id: string, question: string) => {
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/chat`,
+    `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/chat/`,
     {
       method: "POST",
       headers: {

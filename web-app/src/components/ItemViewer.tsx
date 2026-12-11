@@ -141,7 +141,7 @@ export default function ItemViewer({ item_id }: ITEMViewerProps) {
       <div className="flex-1 overflow-auto">
         <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js">
           <Viewer
-            fileUrl={`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/pdfs/${item_id}/download`}
+            fileUrl={`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/items/${item_id}/download/`}
             plugins={[pageNavigationPluginInstance, zoomPluginInstance]}
             onPageChange={(e) => {
               setCurrentPage(e.currentPage + 1);
