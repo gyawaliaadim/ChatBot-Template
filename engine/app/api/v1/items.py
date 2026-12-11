@@ -1,41 +1,41 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from fastapi.responses import Response
 import uuid
-from app.models.pdf_models import PdfData
-from app.services.pdf_services.pdf_service import process_pdf
+from app.models.item_models import ItemData
+from app.services.item_services.item_service import process_item
 from app.core.config import USE_CACHE, DEV_DOC_ID
 from sqlalchemy.orm import Session
 from app.core.database import SessionLocal
-from app.models.db import PDF
+from app.models.db import ITEM
 
 
-router = APIRouter(prefix="/pdfs", tags=["PDFs"])
+router = APIRouter(prefix="/items", tags=["ITEMs"])
 print("Hello")
 
 @router.post("/")
-async def upload_pdf(file: UploadFile = File(...)):
+async def upload_item(file: UploadFile = File(...)):
     try:
-        # 🔑 generate unique pdf id
+        # 🔑 generate unique item id
         # if USE_CACHE:
-            # pdf_id=DEV_DOC_ID
+            # item_id=DEV_DOC_ID
         # else:
-        pdf_id = str(uuid.uuid4())
+        item_id = str(uuid.uuid4())
             
         # 📄 read file bytes
         contents = await file.read()
 
-        # 🚀 process PDF (delegate to service layer)
-        pdf_data: PdfData=PdfData(
+        # 🚀 process ITEM (delegate to service layer)
+        item_data: ItemData=ItemData(
             
             file_bytes=contents,
-            pdf_id=pdf_id,
+            item_id=item_id,
             filename=file.filename
         )
-        print("Processing PDF...")
-        process_pdf(pdf_data)
+        print("Processing ITEM...")
+        process_item(item_data)
 
         return {
-            "pdf_id": pdf_id,
+            "item_id": item_id,
             "filename": file.filename,
             "status": "processed"
         }
@@ -45,12 +45,12 @@ async def upload_pdf(file: UploadFile = File(...)):
 
 
 @router.get("/")
-def get_pdfs():
+def get_items():
     print("Hello")
     db: Session = SessionLocal()
-    print("Fetching PDFs from database...")
+    print("Fetching ITEMs from database...")
     try:
-        pdfs = db.query(PDF).all()
+        items = db.query(ITEM).all()
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
     finally:
@@ -58,64 +58,64 @@ def get_pdfs():
 
     return [
         {
-            "pdf_id": pdf.pdf_id,
-            "filename": pdf.filename
+            "item_id": item.item_id,
+            "filename": item.filename
         }
-        for pdf in pdfs
+        for item in items
     ]
 
 import base64
 from fastapi import HTTPException
 
-@router.get("/{pdf_id}")
-def get_pdf(pdf_id: str):
+@router.get("/{item_id}")
+def get_item(item_id: str):
     db: Session = SessionLocal()
     try:
-        doc = db.query(PDF).filter(PDF.pdf_id == pdf_id).first()
+        doc = db.query(ITEM).filter(ITEM.item_id == item_id).first()
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
     finally:
         db.close()
 
     if not doc:
-        raise HTTPException(status_code=404, detail="PDF not found")
+        raise HTTPException(status_code=404, detail="ITEM not found")
 
     return {
-        "pdf_id": doc.pdf_id,
+        "item_id": doc.item_id,
         "filename": doc.filename
     }
 
-@router.delete("/{pdf_id}")
-def delete_pdf(pdf_id: str):
+@router.delete("/{item_id}")
+def delete_item(item_id: str):
     db: Session = SessionLocal()
 
-    doc = db.query(PDF).filter(
-        PDF.pdf_id == pdf_id
+    doc = db.query(ITEM).filter(
+        ITEM.item_id == item_id
     ).first()
 
     if not doc:
         db.close()
-        raise HTTPException(status_code=404, detail="PDF not found")
+        raise HTTPException(status_code=404, detail="ITEM not found")
 
     db.delete(doc)
     db.commit()
     db.close()
 
-    return {"status": "deleted", "pdf_id": pdf_id}
+    return {"status": "deleted", "item_id": item_id}
 
 
-@router.get("/{pdf_id}/download")
-def download_pdf(pdf_id: str):
+@router.get("/{item_id}/download")
+def download_item(item_id: str):
     db: Session = SessionLocal()
-    doc = db.query(PDF).filter(PDF.pdf_id == pdf_id).first()
+    doc = db.query(ITEM).filter(ITEM.item_id == item_id).first()
     db.close()
 
     if not doc:
-        raise HTTPException(status_code=404, detail="PDF not found")
+        raise HTTPException(status_code=404, detail="ITEM not found")
 
     return Response(
         content=doc.file_bytes,
-        media_type="application/pdf",
+        media_type="application/item",
         headers={
             "Content-Disposition": f'inline; filename="{doc.filename}"'
         }

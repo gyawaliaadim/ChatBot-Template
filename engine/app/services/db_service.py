@@ -1,12 +1,12 @@
 from app.core.database import SessionLocal
-from app.models.db import PDF, Chunk, Message
+from app.models.db import ITEM, Chunk, Message
 from sqlalchemy.orm import Session
 
-def store_message(pdf_id: str, role: str, content: str, contexts: list[dict] | None = None):
+def store_message(item_id: str, role: str, content: str, contexts: list[dict] | None = None):
     db = SessionLocal()
     try:
         msg = Message(
-            pdf_id=pdf_id,
+            item_id=item_id,
             role=role,
             content=content,
             contexts=contexts or []
@@ -20,13 +20,13 @@ def store_message(pdf_id: str, role: str, content: str, contexts: list[dict] | N
 
     finally:
         db.close()
-def store_data_in_db(pdf_id: str, filename: str, data: list, file_bytes: bytes):
+def store_data_in_db(item_id: str, filename: str, data: list, file_bytes: bytes):
     db = SessionLocal()
 
     try:
-        # 1. store pdf metadata
-        doc = PDF(
-            pdf_id=pdf_id,
+        # 1. store item metadata
+        doc = Item(
+            item_id=item_id,
             filename=filename,
             file_bytes=file_bytes
         )
@@ -41,7 +41,7 @@ def store_data_in_db(pdf_id: str, filename: str, data: list, file_bytes: bytes):
             if hasattr(embedding, "tolist"):
                 embedding = embedding.tolist()
             chunk_row = Chunk(
-                pdf_id=pdf_id,
+                item_id=item_id,
                 chunk_index=i,
                 page=chunk["page"],
                 text=chunk["text"],
@@ -58,10 +58,10 @@ def store_data_in_db(pdf_id: str, filename: str, data: list, file_bytes: bytes):
     finally:
         db.close()
 
-def get_chunks_from_db(pdf_id: str):
+def get_chunks_from_db(item_id: str):
     db = SessionLocal()
     try:
-        chunks = db.query(Chunk).filter(Chunk.pdf_id == pdf_id).all()
+        chunks = db.query(Chunk).filter(Chunk.item_id == item_id).all()
         
         
         return chunks

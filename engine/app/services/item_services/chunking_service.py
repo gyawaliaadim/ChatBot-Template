@@ -4,7 +4,7 @@ import json
 from app.core.config import DEV_CACHE_FILE_PATH, MODEL_URL
 import re
 from app.services.api_app import APIClient
-from app.ml.routes.pdf_services.nlp import nlp
+from app.ml.routes.item_services.nlp import nlp
 client = APIClient(MODEL_URL)
 
 
@@ -16,7 +16,7 @@ def clean_text(text):
 
     return text.strip()
 
-def chunk_pdf(pages, max_words=100, overlap_words=20):
+def chunk_item(pages, max_words=100, overlap_words=20):
     chunks = []
     j=0
     for page_data in pages:
@@ -74,7 +74,7 @@ def save_chunks(chunks):
     
     # path = f"{CACHE_DIR}/{DEV_CACHE_FILE}"
     # else:
-        # path = f"cache/pdf"
+        # path = f"cache/item"
     with open(DEV_CACHE_FILE_PATH, "w", encoding="utf-8") as f:
         json.dump(chunks, f, ensure_ascii=False, indent=2)
 
@@ -102,7 +102,7 @@ def load_chunks():
 #     return client.post("/nlp", json={"pages_raw": pages_raw})["pages"]
     
 
-# def get_chunks(pdf_id,file_bytes):
+# def get_chunks(item_id,file_bytes):
     
 #     if USE_CACHE:
 #         chunks = load_chunks()
@@ -117,17 +117,17 @@ def load_chunks():
 
 
 #         # Chunking
-#         chunks = chunk_pdf(pages)
+#         chunks = chunk_item(pages)
 
 #         save_chunks(chunks)
 #     return chunks
 
 
-def get_chunks(pdf_id, file_bytes):
+def get_chunks(item_id, file_bytes):
     response = nlp(file_bytes)
     # response = client.post_file("/nlp", file_bytes)
     pages= response["pages"]
 
 
-    chunks= chunk_pdf(pages)
+    chunks= chunk_item(pages)
     return chunks

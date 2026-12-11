@@ -18,11 +18,11 @@ client = APIClient(MODEL_URL)
 
 def chat(req: ChatRequest):
     print("Generating embedding...")
-    store_message(req.pdf_id, "user", req.question)
+    store_message(req.item_id, "user", req.question)
 
     chat_embedding = embed({"text": req.question})["embedding"]
     # chat_embedding = client.post('/embedChat', data = {"text": req.question})["embedding"]
-    chunks = get_chunks_from_db(req.pdf_id)
+    chunks = get_chunks_from_db(req.item_id)
 
     results = []
 
@@ -75,7 +75,7 @@ Answer:
 
     response = call_llm(prompt)
     print("Storing assistant response in DB...")
-    store_message(req.pdf_id, "assistant", response["response"], contexts=top_chunks_to_store
+    store_message(req.item_id, "assistant", response["response"], contexts=top_chunks_to_store
 
                   )
 

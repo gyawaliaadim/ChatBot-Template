@@ -20,14 +20,14 @@ def chat_docs(request: ChatRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
     
-@router.get("/{pdf_id}")
-def get_chat_history(pdf_id: str):
+@router.get("/{item_id}")
+def get_chat_history(item_id: str):
     db: Session = SessionLocal()
 
     try:
         messages = (
             db.query(Message)
-            .filter(Message.pdf_id == pdf_id)
+            .filter(Message.item_id == item_id)
             .order_by(Message.created_at.asc())  # important for chat order
             .all()
         )

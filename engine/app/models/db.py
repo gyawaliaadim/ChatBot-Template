@@ -7,29 +7,29 @@ class Base(DeclarativeBase):
     pass
 
 
-class PDF(Base):
-    __tablename__ = "pdfs"
-    pdf_id = Column(String, unique=True, index=True, primary_key=True)  # unique identifier for the PDF
+class ITEM(Base):
+    __tablename__ = "items"
+    item_id = Column(String, unique=True, index=True, primary_key=True)  # unique identifier for the ITEM
     filename = Column(String)
     file_bytes = Column(LargeBinary)  # Store file bytes as string (e.g., base64)
-    chunks = relationship("Chunk", back_populates="pdf")
+    chunks = relationship("Chunk", back_populates="item")
 
 class Chunk(Base):
     __tablename__ = "chunks"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
-    pdf_id = Column(String, ForeignKey("pdfs.pdf_id"))
+    item_id = Column(String, ForeignKey("items.item_id"))
     chunk_index = Column(Integer)
     page = Column(Integer)
     text = Column(Text)
     embedding = Column(JSON)  # stores vector list
-    pdf = relationship("PDF", back_populates="chunks")
+    item = relationship("ITEM", back_populates="chunks")
 
 class Message(Base):
     __tablename__ = "messages"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
-    pdf_id = Column(String, index=True)   # key idea
+    item_id = Column(String, index=True)   # key idea
     role = Column(String)                 # "user" | "assistant"
     content = Column(Text)
     contexts = Column(JSON, nullable=True)

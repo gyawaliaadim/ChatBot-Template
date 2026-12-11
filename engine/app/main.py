@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1.pdfs import router as pdfs_router
+from app.api.v1.items import router as items_router
 from app.api.v1.chat import router as chat_router
 
 
@@ -17,8 +17,8 @@ app.add_middleware(
 )
 
 # 🔌 Register routes
-app.include_router(chat_router, prefix="/api/v1")
-app.include_router(pdfs_router, prefix="/api/v1")
+app.include_router(chat_router, prefix="/v1")
+app.include_router(items_router, prefix="/v1")
 
 
 # 🚀 Startup event (CRITICAL for local models)
