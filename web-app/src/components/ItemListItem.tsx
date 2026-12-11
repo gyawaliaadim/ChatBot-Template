@@ -5,26 +5,26 @@ import { Button } from "./ui/button";
 import { useNavigation } from "@/store/NavigationContext";
 import { X } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { deletePDFFromAPI } from "@/lib/api";
+import { deleteITEMFromAPI } from "@/lib/api";
 
-type PdfListItemProps = {
-  pdfName: string;
-  pdf_id: string;
+type ItemListItemProps = {
+  itemName: string;
+  item_id: string;
 };
 
-const PdfListItem = ({ pdfName, pdf_id }: PdfListItemProps) => {
+const ItemListItem = ({ itemName, item_id }: ItemListItemProps) => {
   const { navigate } = useNavigation();
   const queryClient = useQueryClient();
 
   const handleDelete = async (e: React.MouseEvent) => {
 
     e.stopPropagation(); // prevent navigation click
-  let decision = confirm("Delete this PDF?")
+  let decision = confirm("Delete this ITEM?")
   if (!decision) return;
-    await deletePDFFromAPI(pdf_id);
+    await deleteITEMFromAPI(item_id);
 
     // refresh sidebar list
-    queryClient.invalidateQueries({ queryKey: ["pdfs"] });
+    queryClient.invalidateQueries({ queryKey: ["items"] });
   };
 
   return (
@@ -33,9 +33,9 @@ const PdfListItem = ({ pdfName, pdf_id }: PdfListItemProps) => {
   <Button
     variant="outline"
     className="flex-1 cursor-pointer justify-start hover:bg-blue-600 hover:text-white transition"
-    onClick={() => navigate(`/dashboard/${pdf_id}`)}
+    onClick={() => navigate(`/dashboard/${item_id}`)}
   >
-    <span className="truncate">{pdfName}</span>
+    <span className="truncate">{itemName}</span>
   </Button>
 
   {/* SEPARATOR (optional visual divider) */}
@@ -53,4 +53,4 @@ const PdfListItem = ({ pdfName, pdf_id }: PdfListItemProps) => {
   );
 };
 
-export default PdfListItem;
+export default ItemListItem;

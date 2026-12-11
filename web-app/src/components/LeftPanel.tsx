@@ -1,38 +1,38 @@
 "use client";
 
 import React from "react";
-import PdfListItem from "./PdfListItem";
+import ItemListItem from "./ItemListItem";
 import { Button } from "./ui/button";
 import { CircleFadingArrowUpIcon } from "lucide-react";
 import { useNavigation } from "@/store/NavigationContext";
 import { useQuery } from "@tanstack/react-query";
-import { fetchPDFsFromAPI } from "@/lib/api";
+import { fetchITEMsFromAPI } from "@/lib/api";
 import Image from "next/image";
 import ToggleTheme from "./ToggleTheme";
-type Pdf = {
+type Item = {
   id: string;
-  pdf_id: string;
+  item_id: string;
   filename: string;
 };
 
-const updatePDFs = (pdfs: Pdf[]): Pdf[] => {
-  return pdfs.map((pdf) => ({
-    ...pdf,
+const updateITEMs = (items: Item[]): Item[] => {
+  return items.map((item) => ({
+    ...item,
     filename:
-      pdf.filename.length > 20
-        ? pdf.filename.slice(0, 17) + "..."
-        : pdf.filename,
+      item.filename.length > 20
+        ? item.filename.slice(0, 17) + "..."
+        : item.filename,
   }));
 };
 
 const LeftPanel = () => {
-  const { data: pdfs } = useQuery({
-    queryKey: ["pdfs"],
-    queryFn: fetchPDFsFromAPI,
+  const { data: items } = useQuery({
+    queryKey: ["items"],
+    queryFn: fetchITEMsFromAPI,
   });
 
   const { navigate } = useNavigation();
-  const updatedPDFs = updatePDFs(pdfs ?? []);
+  const updatedITEMs = updateITEMs(items ?? []);
 
   return (
     <aside className="h-screen w-full bg-gray-100 dark:bg-gray-900 gap-3 text-gray-900 dark:text-white flex flex-col justify-between py-4 px-2 border-r border-gray-200 dark:border-gray-800">
@@ -64,7 +64,7 @@ const LeftPanel = () => {
               </div>
 
         <>
-          <div className="text-sm text-gray-500 dark:text-gray-400 mb-2">PDFs</div>
+          <div className="text-sm text-gray-500 dark:text-gray-400 mb-2">ITEMs</div>
           <div className="h-fit overflow-y-auto">
             <div className="space-y-2">
               <div>
@@ -80,15 +80,15 @@ const LeftPanel = () => {
                   onClick={() => navigate("/dashboard/")}
                 >
                   <CircleFadingArrowUpIcon className="h-4 w-4" />
-                  Upload PDF
+                  Upload ITEM
                 </Button>
               </div>
               <div className="flex flex-col gap-2 overflow-y-auto max-h-[calc(100vh-140px)] pr-2">
-                {updatedPDFs.map((pdf, index) => (
-                  <PdfListItem
+                {updatedITEMs.map((item, index) => (
+                  <ItemListItem
                     key={index}
-                    pdfName={pdf.filename}
-                    pdf_id={pdf.pdf_id}
+                    itemName={item.filename}
+                    item_id={item.item_id}
                   />
                 ))}
               </div>

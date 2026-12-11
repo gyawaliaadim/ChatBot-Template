@@ -4,12 +4,12 @@ import React from 'react'
 
 type Props = {
   params: {
-    pdf_id: string;
+    item_id: string;
   };
 };
 
 export default async function Page({ params }: Props) {
-  const { pdf_id } = await params;
+  const { item_id } = await params;
     // console.log(params)
   return (
     <div className='flex w-full'>
@@ -19,7 +19,7 @@ export default async function Page({ params }: Props) {
 
     <MiddlePanel
       
-    pdf_id={pdf_id}
+    item_id={item_id}
     />
     </div>
      <div
@@ -27,7 +27,7 @@ export default async function Page({ params }: Props) {
       >
         
         <RightPanel
-        pdf_id={pdf_id}
+        item_id={item_id}
         />
 
       </div>

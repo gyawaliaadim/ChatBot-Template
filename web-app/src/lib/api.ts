@@ -1,43 +1,43 @@
-export async function fetchPDFsFromAPI() {
+export async function fetchITEMsFromAPI() {
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/pdfs`,
+    `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/items`,
     { cache: "no-store" } // always fresh
   );
 
   if (!res.ok) {
-    throw new Error("Failed to fetch PDFs");
+    throw new Error("Failed to fetch ITEMs");
   }
 
   return res.json();
 }
 
-export async function uploadPDFsFROMAPI(formdata: FormData) {
+export async function uploadITEMsFROMAPI(formdata: FormData) {
 
 
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/pdfs`, {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/items`, {
     method: "POST",
     body: formdata,
   })
   return res.json();
 }
 
-export const deletePDFFromAPI = async (pdf_id: string) => {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/pdfs/${pdf_id}`, {
+export const deleteITEMFromAPI = async (item_id: string) => {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/items/${item_id}`, {
     method: "DELETE",
   });
 
   if (!res.ok) {
     const error = await res.json().catch(() => null);
-    throw new Error(error?.detail || "Failed to delete PDF");
+    throw new Error(error?.detail || "Failed to delete ITEM");
   }
 
   return await res.json();
 };
 
 // lib/api.ts
-export const fetchChatMessages = async (pdf_id: string) => {
+export const fetchChatMessages = async (item_id: string) => {
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/chat/${pdf_id}`
+    `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/chat/${item_id}`
   );
 
   if (!res.ok) {
@@ -48,7 +48,7 @@ export const fetchChatMessages = async (pdf_id: string) => {
 };
 
 
-export const sendQuestion = async (pdf_id: string, question: string) => {
+export const sendQuestion = async (item_id: string, question: string) => {
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/chat`,
     {
@@ -57,7 +57,7 @@ export const sendQuestion = async (pdf_id: string, question: string) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        pdf_id,
+        item_id,
         question,
       }),
     }

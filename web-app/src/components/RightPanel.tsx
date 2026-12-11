@@ -8,20 +8,20 @@
   import { useNavigation } from "@/store/NavigationContext";
 
 
-  export default function RightPanel({ pdf_id }: { pdf_id: string }) {
+  export default function RightPanel({ item_id }: { item_id: string }) {
       const queryClient = useQueryClient();  
         const { setIsResponding, navigate } = useNavigation();
     const { data: messages, isLoading } = useQuery({
-      queryKey: ["chat", pdf_id],
-      queryFn: () => fetchChatMessages(pdf_id),
-      enabled: !!pdf_id, // only run when pdf_id exists
+      queryKey: ["chat", item_id],
+      queryFn: () => fetchChatMessages(item_id),
+      enabled: !!item_id, // only run when item_id exists
     });
     
   const handleSend = async (question: string) => {
   const tempId = Date.now().toString();
 
   // 1. Optimistically add ONLY user message
-  queryClient.setQueryData(["chat", pdf_id], (old: any) => {
+  queryClient.setQueryData(["chat", item_id], (old: any) => {
     return [
       ...(old || []),
       {
@@ -37,10 +37,10 @@
     setIsResponding(true);
 
     // 2. Send question
-    await sendQuestion(pdf_id, question);
+    await sendQuestion(item_id, question);
 
     // 3. Refetch full chat (server returns AI response)
-    await queryClient.invalidateQueries({ queryKey: ["chat", pdf_id] });
+    await queryClient.invalidateQueries({ queryKey: ["chat", item_id] });
   } catch (err) {
     console.error(err);
   } finally {

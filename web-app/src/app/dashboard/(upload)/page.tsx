@@ -5,16 +5,16 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { UploadCloud, FileText, X } from "lucide-react";
-import { uploadPDFsFROMAPI, fetchPDFsFromAPI } from "@/lib/api";
+import { uploadITEMsFROMAPI, fetchITEMsFromAPI } from "@/lib/api";
 import { QueryClient, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigation } from "@/store/NavigationContext";
 export default function Dashboard() {
   const [file, setFile] = useState<File | null>(null);
   const queryClient = useQueryClient();
   const { setIsUploading, navigate } = useNavigation();
-  const { data: pdfs } = useQuery({
-    queryKey: ["pdfs"],
-    queryFn: fetchPDFsFromAPI,
+  const { data: items } = useQuery({
+    queryKey: ["items"],
+    queryFn: fetchITEMsFromAPI,
   });
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 
@@ -34,12 +34,12 @@ export default function Dashboard() {
   setIsUploading(true);
 
   try {
-    const res = await uploadPDFsFROMAPI(formData);
+    const res = await uploadITEMsFROMAPI(formData);
 
     // optional: ensure cache sync
-    await queryClient.invalidateQueries({ queryKey: ["pdfs"] });
+    await queryClient.invalidateQueries({ queryKey: ["items"] });
 
-    navigate(`/dashboard/${res.pdf_id}`);
+    navigate(`/dashboard/${res.item_id}`);
     setFile(null);
   } finally {
     setIsUploading(false);
@@ -65,7 +65,7 @@ export default function Dashboard() {
             </p>
             <Input
               type="file"
-              accept="application/pdf"
+              accept="application/item"
               className="hidden"
               onChange={handleFileChange}
             />
