@@ -19,7 +19,10 @@ def chat_docs(request: ChatRequest):
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-    
+
+@router.get("/")
+def get_chat():
+    return {"Status":"Ok"}
 @router.get("/{item_id}")
 def get_chat_history(item_id: str):
     db: Session = SessionLocal()

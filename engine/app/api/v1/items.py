@@ -44,17 +44,26 @@ async def upload_item(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+
+import traceback
+
 @router.get("/")
 def get_items():
-    print("Hello")
     db: Session = SessionLocal()
-    print("Fetching ITEMs from database...")
+    print("Fetching ITEMS from database...")
+
     try:
         items = db.query(ITEM).all()
+        print(f"Successfully fetched {len(items)} items")
+        
+
     except Exception as e:
+        traceback.print_exc()
         raise HTTPException(status_code=500, detail=str(e))
+
     finally:
         db.close()
+
 
     return [
         {
